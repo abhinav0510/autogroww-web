@@ -5,9 +5,27 @@
 
 export const SITE = {
   name: "AutoGroww",
+  url: "https://autogroww.in",
   tagline: "AI automation & software studio",
+  // Used for the browser tab and search results (keep under ~60 characters).
+  seoTitle: "AutoGroww — AI Automation & Software Development Agency",
+  // Used as the search-result snippet (keep under ~160 characters).
   description:
-    "We design, build and run production software and AI automations. Five-plus platforms live, serving 2,000+ users.",
+    "AutoGroww is an AI automation and software development agency. We build workflow automations, AI agents, web platforms and internal tools that run in production.",
+  // One-paragraph plain-language summary, used for AI assistants and structured data.
+  summary:
+    "AutoGroww is an AI automation and software development agency. It designs, builds and runs workflow automations, AI agents with human approval, web platforms, client portals and internal tools. Its work is live in production across more than five platforms serving over 2,000 users, in sectors including venture capital and legal dispute resolution.",
+  keywords: [
+    "AI automation agency",
+    "workflow automation",
+    "AI agents",
+    "business process automation",
+    "custom software development",
+    "web application development",
+    "internal tools",
+    "client portal development",
+    "automation consulting",
+  ],
   contactEmail: "abhinav@autogroww.in",
   location: "Remote · working with teams worldwide",
   replyTime: "one business day",

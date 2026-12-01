@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
 import { Reveal, RiseText } from "@/components/ui";
 import { SITE } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { contactSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Tell ${SITE.name} what you need. We reply within ${SITE.replyTime}.`,
+  description: `Tell ${SITE.name} what you want automated or built. A person replies within ${SITE.replyTime}.`,
+  alternates: { canonical: "/contact" },
+  openGraph: { title: `Contact ${SITE.name}`, url: "/contact" },
 };
 
 const NEXT = [
@@ -16,6 +20,8 @@ const NEXT = [
 
 export default function Contact() {
   return (
+    <>
+      <JsonLd data={contactSchema} />
     <section className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
       <div className="glow-bg pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative mx-auto max-w-6xl px-5">
@@ -62,5 +68,6 @@ export default function Contact() {
         </div>
       </div>
     </section>
+    </>
   );
 }

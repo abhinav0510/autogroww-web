@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { animate, motion, useInView, useMotionValue, useSpring } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { useEntryReady } from "@/lib/entry";
 
 const EASE = [0.2, 0.7, 0.2, 1] as const;
 
@@ -31,6 +32,7 @@ export function Reveal({
 
 /** Headline that rises word by word. */
 export function RiseText({ text, className }: { text: string; className?: string }) {
+  const ready = useEntryReady();
   return (
     <span className={className} aria-label={text}>
       {text.split(" ").map((word, i) => (
@@ -38,7 +40,7 @@ export function RiseText({ text, className }: { text: string; className?: string
           <motion.span
             className="inline-block"
             initial={{ y: "110%" }}
-            animate={{ y: 0 }}
+            animate={{ y: ready ? 0 : "110%" }}
             transition={{ duration: 0.9, delay: 0.08 * i, ease: EASE }}
           >
             {word}&nbsp;

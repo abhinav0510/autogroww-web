@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useEntryReady } from "@/lib/entry";
 import { FEATURES, STATS } from "@/lib/site";
 import { Counter, MagneticLink, Reveal, RiseText } from "./ui";
 import { WorkflowCanvas } from "./workflow-canvas";
@@ -12,9 +13,11 @@ const ICONS = [
 ];
 
 export function Hero() {
+  // Content waits for the entry animation, so it rises as the logo lands in the top bar.
+  const ready = useEntryReady();
   const fade = (delay: number) => ({
     initial: { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
+    animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
     transition: { delay, duration: 0.8 },
   });
 
@@ -47,7 +50,7 @@ export function Hero() {
         id="demo"
         className="relative mx-auto mt-16 max-w-4xl px-5 sm:mt-20"
         initial={{ opacity: 0, y: 50 }}
-        animate={{ opacity: 1, y: 0 }}
+        animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
         transition={{ delay: 0.9, duration: 1, ease: [0.2, 0.7, 0.2, 1] }}
       >
         <div

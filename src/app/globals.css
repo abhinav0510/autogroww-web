@@ -211,3 +211,42 @@ body {
     animation: none;
   }
 }
+
+/* Entry animation layer (see components/entry-animation.tsx).
+   The cover is visible from the very first paint; a tiny script in <body> switches it off
+   before paint for repeat views and for visitors who prefer reduced motion. */
+.entry {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+.entry-cover {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  /* Fail-safe: if scripts never run, the cover still clears by itself. */
+  animation: entry-failsafe 0.4s ease 5s forwards;
+}
+.entry-flyer {
+  --w: clamp(140px, 22vw, 300px);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: auto;
+  max-width: none;
+  margin: calc(var(--w) * -0.41) 0 0 calc(var(--w) * -0.5);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+html[data-entry="skip"] .entry,
+html[data-entry="done"] .entry {
+  display: none;
+}
+@keyframes entry-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

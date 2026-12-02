@@ -13,17 +13,32 @@ const LINKS = [
   { href: "/#process", label: "Process" },
 ];
 
-/** The wordmark. Use `light` on dark backgrounds. */
-export function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
+/**
+ * The logo, drawn as two images (mark and name) that sit together as one.
+ * With `landing`, the mark is the spot the entry animation flies its large mark to.
+ */
+export function Logo({ landing = false, className = "" }: { landing?: boolean; className?: string }) {
   return (
-    <Image
-      src={light ? "/logo-light.png" : "/logo.png"}
-      alt={SITE.name}
-      width={1603}
-      height={299}
-      priority
-      className={`h-6 w-auto sm:h-8 ${className}`}
-    />
+    <span className={`inline-flex items-center gap-[3px] sm:gap-1 ${className}`}>
+      <Image
+        src="/logo-mark.png"
+        alt=""
+        width={365}
+        height={299}
+        priority
+        className="h-6 w-auto sm:h-8"
+        data-entry-part={landing ? "mark" : undefined}
+      />
+      <Image
+        src="/logo-word.png"
+        alt={SITE.name}
+        width={1198}
+        height={299}
+        priority
+        className="h-6 w-auto sm:h-8"
+        data-entry-part={landing ? "word" : undefined}
+      />
+    </span>
   );
 }
 
@@ -50,9 +65,9 @@ export function Nav() {
         }`}
       >
         <Link href="/" aria-label={`${SITE.name} home`}>
-          <Logo />
+          <Logo landing />
         </Link>
-        <ul className="hidden items-center gap-8 text-sm md:flex">
+        <ul data-entry-part="links" className="hidden items-center gap-8 text-sm md:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
               <Link href={l.href} className="group relative py-1 text-ink/75 transition-colors hover:text-ink">
@@ -64,6 +79,7 @@ export function Nav() {
         </ul>
         <Link
           href="/contact"
+          data-entry-part="cta"
           className="group btn btn-solid !gap-2 !px-3 !py-2 sm:!px-4 sm:!py-2.5"
         >
           Get in touch

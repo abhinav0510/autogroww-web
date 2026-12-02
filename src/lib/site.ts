@@ -60,11 +60,6 @@ export const SOLUTIONS = [
     body: "An AI agent reads each enquiry, enriches the company, scores the fit, updates the CRM and drafts a reply for approval.",
   },
   {
-    tag: "Operations",
-    title: "Sheet-to-database sync",
-    body: "Keeps the spreadsheet your team works in and the product database in step, with careful matching and no guessing.",
-  },
-  {
     tag: "Communication",
     title: "Guarded email broadcasts",
     body: "Personalised bulk email from your own admin panel, with test sends, typed confirmation, pacing and per-recipient status.",

@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { FEATURES, STATS } from "@/lib/site";
 import { Counter, MagneticLink, Reveal, RiseText } from "./ui";
+import { HeroBackground } from "./hero-background";
 import { WorkflowCanvas } from "./workflow-canvas";
 
 const ICONS = [
@@ -21,6 +22,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden pt-36 sm:pt-44">
       <div className="glow-bg pointer-events-none absolute inset-x-0 top-0 h-[900px]" aria-hidden />
+      <HeroBackground />
 
       <div className="relative mx-auto max-w-6xl px-5 text-center">
         <h1 className="display mx-auto max-w-5xl text-[clamp(3rem,10.4vw,8.25rem)]">

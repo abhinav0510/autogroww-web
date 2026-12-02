@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useRef, useState } from "react";
-import { AUTOMATIONS, FAQS, PROCESS, SERVICES, SITE, SOLUTIONS } from "@/lib/site";
+import { FAQS, PROCESS, SERVICES, SITE, SOLUTIONS } from "@/lib/site";
 import { MagneticLink, Reveal } from "./ui";
 
 /** Heading in the form "Lead word. The rest of the sentence in grey." */
@@ -83,91 +83,6 @@ export function Services() {
             </Reveal>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-export function Automations() {
-  const [active, setActive] = useState(0);
-  const a = AUTOMATIONS[active];
-  return (
-    <section className="border-t border-line bg-paper-2 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5">
-        <Reveal>
-          <Statement lead="Fail-safe.">
-            Anyone can wire two apps together. The work is in what happens when the sheet is empty, the name is
-            misspelt or the request times out.
-          </Statement>
-        </Reveal>
-
-        <Reveal className="mt-14 grid gap-4 lg:grid-cols-[1fr_1.1fr]">
-          <div role="tablist" aria-label="Automations" className="flex flex-col gap-3">
-            {AUTOMATIONS.map((item, i) => (
-              <button
-                key={item.name}
-                role="tab"
-                aria-selected={active === i}
-                type="button"
-                onClick={() => setActive(i)}
-                className={`panel p-5 text-left transition-colors duration-300 ${active === i ? "!border-signal" : "hover:border-ink/40"}`}
-              >
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="text-lg">{item.name}</span>
-                  <span className="label shrink-0 text-mute">{String(i + 1).padStart(2, "0")}</span>
-                </div>
-                <div className="label mt-1.5 text-signal-ink">{item.trigger}</div>
-                <AnimatePresence initial={false}>
-                  {active === i && (
-                    <motion.p
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      className="overflow-hidden text-[15px] leading-relaxed text-mute"
-                    >
-                      <span className="block pt-3">{item.body}</span>
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </button>
-            ))}
-          </div>
-
-          <div className="panel overflow-hidden !bg-ink-2">
-            <div className="label flex items-center justify-between border-b border-line px-5 py-3 text-mute">
-              <span>execution log</span>
-              <span className="flex items-center gap-1.5 text-ok">
-                <span className="h-1.5 w-1.5 rounded-full bg-ok" /> success
-              </span>
-            </div>
-            <ol key={active} className="min-h-[260px] space-y-3 p-5 font-mono text-[13px]">
-              {a.log.map((line, i) => {
-                const [verb, ...rest] = line.split(/\s{2,}/);
-                return (
-                  <motion.li
-                    key={line}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.15 + i * 0.22 }}
-                    className="flex gap-3"
-                  >
-                    <span className="text-ink/30">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="w-16 shrink-0 text-signal-ink">{verb}</span>
-                    <span className="text-ink/80">{rest.join(" ")}</span>
-                  </motion.li>
-                );
-              })}
-              <motion.li
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.15 + a.log.length * 0.22 }}
-                className="pt-2 text-ink/40"
-              >
-                finished · no errors<span className="caret">▍</span>
-              </motion.li>
-            </ol>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

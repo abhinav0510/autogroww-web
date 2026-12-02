@@ -194,45 +194,6 @@ export const SERVICES = [
   },
 ];
 
-export const AUTOMATIONS = [
-  {
-    name: "Sheet to database sync",
-    trigger: "Every hour, or on demand",
-    body: "Mirrors a team's working spreadsheet into the product database. Matches names exactly, then by unique prefix, then by a single-character edit. Ambiguous rows are reported for a human, never guessed, and an empty read aborts the run without writing.",
-    log: [
-      "trigger  schedule · hourly at :20",
-      "read     contact sheet · rows loaded",
-      "match    exact → prefix → 1-edit",
-      "flag     ambiguous names reported, not written",
-      "upsert   contacts table · done",
-    ],
-  },
-  {
-    name: "Guarded email broadcast",
-    trigger: "Admin presses send",
-    body: "Sends one personalised email per recipient from the admin panel. Dry-run unless told otherwise, protected by a shared secret, paced so providers don't throttle it, with no auto-retry so a timeout can never send twice. Delivery status is written back per recipient.",
-    log: [
-      "trigger  webhook · secret verified",
-      "check    every message validated",
-      "guard    dry-run off · recipient count confirmed",
-      "send     paced · one message at a time",
-      "write    delivery status per recipient",
-    ],
-  },
-  {
-    name: "Lead qualification agent",
-    trigger: "A form is submitted",
-    body: "The workflow in the hero above. An AI agent reads the enquiry, enriches the company, scores the fit, updates the CRM, pings the team and drafts a reply for approval.",
-    log: [
-      "trigger  webhook · form received",
-      "agent    enrich company · score fit",
-      "crm      record created",
-      "notify   team channel pinged",
-      "draft    reply ready for approval",
-    ],
-  },
-];
-
 export const PROCESS = [
   {
     step: "Map",

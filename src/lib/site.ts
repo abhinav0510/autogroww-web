@@ -41,15 +41,15 @@ export const STATS = [
 export const FEATURES = [
   {
     title: "In production, not in a deck",
-    body: "Everything on this page is live. Our platforms serve more than 2,000 real users, with real permissions, audit trails and people depending on them every day.",
+    body: "Everything here is live, with real users depending on it every day.",
   },
   {
     title: "Built to fail safely",
-    body: "Automations break when a sheet is empty or a request times out. Ours validate first, never guess, never send twice, and tell a person when something needs a decision.",
+    body: "Our workflows check first, never guess and never send twice.",
   },
   {
     title: "On the data you already have",
-    body: "We build on your existing database, spreadsheets and tools rather than asking you to migrate. You get value in weeks, not after a re-platforming project.",
+    body: "We build on your existing database and tools. No migration first.",
   },
 ];
 

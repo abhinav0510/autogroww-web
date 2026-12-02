@@ -689,9 +689,9 @@ html[data-entry="done"] .entry {
 }
 .spot-ghost {
   position: absolute;
-  right: 24px;
-  bottom: -36px;
-  font-size: 11rem;
+  right: 16px;
+  bottom: -0.2em;
+  font-size: clamp(13rem, 26vw, 21rem);
   font-weight: 700;
   letter-spacing: -0.06em;
   line-height: 1;

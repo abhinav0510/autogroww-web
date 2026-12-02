@@ -14,7 +14,31 @@ function Statement({ lead, children }: { lead: string; children: React.ReactNode
   );
 }
 
+/**
+ * Solutions, as a spotlight: a list of names on the left, and the chosen one filling a dark
+ * panel on the right with its description and three-step flow.
+ * On phones the list becomes a row of chips you swipe, with the panel underneath.
+ */
 export function Solutions() {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "-25% 0px" });
+  const still = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [touched, setTouched] = useState(false);
+
+  // Step through on its own while on screen, until the visitor picks one themselves.
+  useEffect(() => {
+    if (!inView || touched || still) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % SOLUTIONS.length), 3500);
+    return () => clearInterval(id);
+  }, [inView, touched, still]);
+
+  const choose = (i: number) => {
+    setTouched(true);
+    setActive(i);
+  };
+  const s = SOLUTIONS[active];
+
   return (
     <section id="automations" className="border-t border-line bg-paper-2 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
@@ -26,23 +50,54 @@ export function Solutions() {
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {SOLUTIONS.map((s, i) => (
-            <Reveal key={s.title} delay={(i % 3) * 0.08}>
-              <article className="panel group relative h-full overflow-hidden p-6 transition-colors duration-300 hover:border-signal sm:p-7">
-                <span className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-signal/30 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
-                <p className="label text-mute">{s.tag}</p>
-                <h3 className="mt-4 flex items-center gap-2 text-[22px] leading-tight tracking-[-0.02em]">
-                  {s.title}
-                  <span aria-hidden className="-translate-x-2 text-signal-ink opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
-                    →
-                  </span>
-                </h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-mute">{s.body}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal className="mt-14">
+          <div ref={ref} className="grid gap-5 lg:grid-cols-[1fr_1.45fr] lg:gap-8">
+            <div role="tablist" aria-label="Solutions" className="spot-list">
+              {SOLUTIONS.map((item, i) => (
+                <button
+                  key={item.title}
+                  type="button"
+                  role="tab"
+                  aria-selected={active === i}
+                  onClick={() => choose(i)}
+                  onMouseEnter={() => choose(i)}
+                  onFocus={() => choose(i)}
+                  className={`spot-row ${active === i ? "is-active" : ""}`}
+                >
+                  <span>{item.title}</span>
+                  <span className="label hidden lg:inline">{item.tag}</span>
+                </button>
+              ))}
+            </div>
+
+            <div role="tabpanel" className="spot-panel">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={active}
+                  className="spot-inner"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.28 }}
+                >
+                  <p className="label spot-tag">{s.tag}</p>
+                  <h3 className="display spot-title">{s.title}</h3>
+                  <p className="spot-body">{s.body}</p>
+                  <div className="flow" aria-label={`How it runs: ${s.flow.join(", then ")}`}>
+                    <span>{s.flow[0]}</span>
+                    <i aria-hidden />
+                    <span>{s.flow[1]}</span>
+                    <i aria-hidden />
+                    <span>{s.flow[2]}</span>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+              <span aria-hidden className="spot-ghost">
+                {String(active + 1).padStart(2, "0")}
+              </span>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

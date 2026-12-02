@@ -53,31 +53,37 @@ export const FEATURES = [
   },
 ];
 
+// Each solution: a department tag, a name, a description, and its three steps (what starts it, what happens, what comes out).
 export const SOLUTIONS = [
   {
     tag: "Sales",
     title: "Lead qualification agent",
     body: "An AI agent reads each enquiry, enriches the company, scores the fit, updates the CRM and drafts a reply for approval.",
+    flow: ["Form submitted", "AI scores fit", "Reply drafted"],
   },
   {
     tag: "Communication",
     title: "Guarded email broadcasts",
     body: "Personalised bulk email from your own admin panel, with test sends, typed confirmation, pacing and per-recipient status.",
+    flow: ["Send pressed", "Count confirmed", "Emails delivered"],
   },
   {
     tag: "Reporting",
     title: "Scheduled reports",
     body: "Weekly and monthly reports assembled from live data and delivered to the people who need them, without anyone compiling them.",
+    flow: ["Monday 9:00", "Data gathered", "Report sent"],
   },
   {
     tag: "Operations",
     title: "Client onboarding",
     body: "Accounts provisioned, credentials issued and welcome emails sent the moment a new client is added, with a forced first-login reset.",
+    flow: ["Client added", "Account created", "Welcome sent"],
   },
   {
     tag: "Internal",
     title: "Announcements and alerts",
     body: "Product updates and maintenance notices shown once to the right audience, with a record of who has seen them.",
+    flow: ["Notice published", "Audience matched", "Shown once"],
   },
 ];
 

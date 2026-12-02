@@ -605,3 +605,202 @@ html[data-entry="done"] .entry {
   .bento .viz-ring .arc { stroke-dashoffset: 0; animation: none; }
   .viz-live i { animation: none; }
 }
+
+/* Solutions section: a spotlight (see the Solutions component in sections.tsx).
+   Phones: a swipeable row of chips above the panel. Wide screens: a ruled list beside it. */
+.spot-list {
+  display: flex;
+  gap: 8px;
+  margin: 0 -20px;
+  padding: 0 20px 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.spot-list::-webkit-scrollbar {
+  display: none;
+}
+.spot-row {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--color-mute);
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.spot-row.is-active {
+  color: #fff;
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+.spot-panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  min-height: 25rem;
+  padding: 28px;
+  color: #fff;
+  background: var(--color-ink);
+  border-radius: 22px;
+}
+.spot-panel::after {
+  content: "";
+  position: absolute;
+  right: -110px;
+  top: -110px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(74 92 255 / 0.55), transparent);
+  pointer-events: none;
+}
+.spot-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+.spot-tag {
+  color: #98a2ff;
+}
+.spot-title {
+  max-width: 13ch;
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+}
+.spot-body {
+  max-width: 33rem;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.72);
+}
+.spot-ghost {
+  position: absolute;
+  right: 24px;
+  bottom: -36px;
+  font-size: 11rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.14);
+  pointer-events: none;
+}
+
+/* A solution's three steps, with a signal travelling through them */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 8px;
+  max-width: 34rem;
+  margin-top: auto;
+  padding-top: 20px;
+}
+.flow span {
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.7);
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  animation: flow-lit 2.7s infinite;
+}
+.flow span:nth-of-type(2) { animation-delay: 0.7s; }
+.flow span:nth-of-type(3) { animation-delay: 1.4s; }
+.flow i {
+  position: relative;
+  flex: 1;
+  min-width: 16px;
+  height: 1px;
+  background: rgb(255 255 255 / 0.25);
+}
+.flow i::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #98a2ff;
+  opacity: 0;
+  animation: flow-travel 2.7s infinite;
+}
+.flow i:nth-of-type(1)::after { animation-delay: 0.35s; }
+.flow i:nth-of-type(2)::after { animation-delay: 1.05s; }
+@keyframes flow-lit {
+  0%, 30% { color: #fff; background: rgb(74 92 255 / 0.45); border-color: #98a2ff; }
+  45%, 100% { color: rgb(255 255 255 / 0.7); background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.22); }
+}
+@keyframes flow-travel {
+  0% { left: 0; opacity: 0; }
+  5% { opacity: 1; }
+  22% { left: calc(100% - 7px); opacity: 1; }
+  27%, 100% { left: calc(100% - 7px); opacity: 0; }
+}
+
+@media (min-width: 1024px) {
+  .spot-list {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border-top: 1px solid var(--color-line);
+  }
+  .spot-row {
+    flex: 1;
+    padding: 22px 20px;
+    font-size: 19px;
+    letter-spacing: -0.02em;
+    white-space: normal;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-line);
+    border-radius: 0;
+  }
+  .spot-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-signal);
+    transform: scaleY(0);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .spot-row.is-active {
+    color: var(--color-ink);
+    background: var(--color-card);
+    border-color: var(--color-line);
+  }
+  .spot-row.is-active::before {
+    transform: none;
+  }
+  .spot-panel {
+    min-height: 28rem;
+    padding: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot-row, .spot-row::before { transition: none; }
+  .flow span, .flow i::after { animation: none; }
+}

@@ -3,55 +3,124 @@
 import { motion } from "motion/react";
 import { useState } from "react";
 import { PROJECTS } from "@/lib/site";
-import { Reveal } from "./ui";
+import { Counter, Reveal } from "./ui";
 
-/** Stylised founder-portal screen. Shapes only: no client data is shown. */
+// Everything in this picture is invented sample content: no client names or figures.
+const PORTAL_TILES = [
+  { label: "Matches", value: 24, suffix: "", note: "▲ 3 this week", tone: "text-ok" },
+  { label: "Meetings", value: 6, suffix: "", note: "2 upcoming", tone: "text-mute" },
+  { label: "Profile", value: 92, suffix: "%", note: "", tone: "" },
+];
+const PORTAL_BARS = [38, 62, 45, 80, 56, 92, 70];
+const PORTAL_ROWS = [
+  { initial: "A", name: "Investor A", detail: "Seed · Fintech", status: "Meeting booked", avatar: "bg-signal", pill: "bg-ok/10 text-ok" },
+  { initial: "B", name: "Investor B", detail: "Series A · Health", status: "Intro sent", avatar: "bg-[#8a3ff0]", pill: "bg-signal/10 text-signal-ink" },
+  { initial: "C", name: "Investor C", detail: "Angel · SaaS", status: "In review", avatar: "bg-[#2a8fd8]", pill: "bg-ink/[0.07] text-mute" },
+];
+const EASE = [0.16, 1, 0.3, 1] as const;
+
+/** A founder-portal screen, filled with sample content: numbers count up, bars grow, rows slide in. */
 export function PortalMock() {
-  const bars = [38, 62, 45, 80, 56, 92, 70];
   return (
-    <div className="rounded-xl border border-line bg-ink-2 p-3 sm:p-4">
+    <div className="rounded-2xl border border-line bg-ink-2 p-3 sm:p-4">
       <div className="flex items-center gap-1.5">
         <span className="h-2 w-2 rounded-full bg-ink/20" />
         <span className="h-2 w-2 rounded-full bg-ink/20" />
         <span className="h-2 w-2 rounded-full bg-ink/20" />
-        <span className="label ml-2 text-ink/40">founder portal</span>
+        <span className="label ml-2 text-mute">founder portal</span>
+        <span className="label ml-auto rounded-full border border-line px-2 py-0.5 text-[9px] text-mute">Sample data</span>
       </div>
+
       <div className="mt-3 grid grid-cols-3 gap-2">
-        {["Matches", "Meetings", "Profile"].map((k, i) => (
+        {PORTAL_TILES.map((t, i) => (
           <motion.div
-            key={k}
-            className="rounded-lg border border-line p-2.5"
+            key={t.label}
+            className="rounded-xl border border-line bg-card p-2.5 sm:p-3"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.15 * i + 0.2 }}
+            transition={{ delay: 0.1 * i + 0.1, duration: 0.5, ease: EASE }}
           >
-            <div className="label text-[9px] text-ink/45">{k}</div>
-            <div className="mt-2 h-2.5 w-10 rounded bg-ink/70" />
-            <div className="mt-1.5 h-1.5 w-14 rounded bg-ink/15" />
+            <div className="label text-[9px] text-mute">{t.label}</div>
+            <div className="mt-1 text-2xl font-bold leading-none tracking-[-0.04em] sm:text-[1.9rem]">
+              <Counter value={t.value} suffix={t.suffix} />
+            </div>
+            {t.note ? (
+              <div className={`mt-1.5 text-[11px] ${t.tone}`}>{t.note}</div>
+            ) : (
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10">
+                <motion.div
+                  className="h-full origin-left rounded-full bg-signal"
+                  style={{ width: `${t.value}%` }}
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay: 0.4, ease: EASE }}
+                />
+              </div>
+            )}
           </motion.div>
         ))}
       </div>
-      <div className="mt-2 flex h-28 items-end gap-2 rounded-lg border border-line p-3">
-        {bars.map((h, i) => (
-          <motion.div
-            key={i}
-            className={`flex-1 origin-bottom rounded-t ${i === 5 ? "bg-signal" : "bg-ink/25"}`}
-            style={{ height: `${h}%` }}
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.3 + i * 0.07, ease: [0.2, 0.7, 0.2, 1] }}
-          />
-        ))}
+
+      <div className="mt-2 rounded-xl border border-line bg-card p-3 pb-2">
+        <div className="flex h-28 items-end gap-2 bg-[linear-gradient(rgb(11_11_16/0.07)_1px,transparent_1px)] bg-[length:100%_25%] sm:gap-2.5">
+          {PORTAL_BARS.map((h, i) => {
+            const best = i === 5;
+            return (
+              <div key={i} className="relative flex h-full flex-1 items-end">
+                {best && (
+                  <motion.span
+                    className="absolute left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[10px] font-semibold text-paper"
+                    style={{ bottom: `calc(${h}% + 6px)` }}
+                    initial={{ opacity: 0, y: 4 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 1.1, duration: 0.4 }}
+                  >
+                    Best week
+                  </motion.span>
+                )}
+                <motion.div
+                  className={`w-full origin-bottom rounded-t-md ${best ? "bg-gradient-to-b from-signal to-[#7b4dff]" : "bg-gradient-to-b from-[#c9ceff] to-[#e3e6ff]"}`}
+                  style={{ height: `${h}%` }}
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.8, delay: 0.3 + i * 0.07, ease: EASE }}
+                />
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-1.5 flex gap-2 sm:gap-2.5">
+          {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (
+            <span key={i} className="flex-1 text-center font-mono text-[9px] text-mute">
+              {d}
+            </span>
+          ))}
+        </div>
       </div>
+
       <div className="mt-2 space-y-1.5">
-        {[70, 52, 61].map((w, i) => (
-          <div key={i} className="flex items-center gap-2 rounded-md border border-line px-2.5 py-2">
-            <span className="h-4 w-4 rounded-full bg-ink/15" />
-            <span className="h-1.5 rounded bg-ink/25" style={{ width: `${w}%` }} />
-            <span className={`ml-auto h-3.5 w-10 rounded-full ${i === 0 ? "bg-ok/70" : "bg-ink/10"}`} />
-          </div>
+        {PORTAL_ROWS.map((r, i) => (
+          <motion.div
+            key={r.name}
+            className="flex items-center gap-2.5 rounded-xl border border-line bg-card px-2.5 py-2"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.6 + i * 0.1, duration: 0.5, ease: EASE }}
+          >
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold text-white ${r.avatar}`}>
+              {r.initial}
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[13px] font-semibold">{r.name}</span>
+              <span className="block truncate text-[11px] text-mute">{r.detail}</span>
+            </span>
+            <span className={`ml-auto shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold sm:px-2.5 sm:text-[11px] ${r.pill}`}>{r.status}</span>
+          </motion.div>
         ))}
       </div>
     </div>
@@ -69,10 +138,10 @@ const STAGES = ["Filed", "Notice", "Appointment", "Hearing", "Award"];
 export function CaseMock() {
   const [role, setRole] = useState<keyof typeof ROLES>("Registry");
   return (
-    <div className="rounded-xl border border-line bg-ink-2 p-3 sm:p-4">
+    <div className="rounded-2xl border border-line bg-ink-2 p-3 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="label text-ink/40">one case record</span>
-        <div className="flex rounded-full border border-line p-0.5">
+        <span className="label text-mute">one case record</span>
+        <div className="flex rounded-full border border-line bg-card p-0.5">
           {(Object.keys(ROLES) as (keyof typeof ROLES)[]).map((r) => (
             <button
               key={r}
@@ -97,19 +166,19 @@ export function CaseMock() {
               {i < STAGES.length - 1 && <span className="absolute left-[9px] top-5 h-full w-px bg-line-dark" />}
               <span
                 className={`relative mt-0.5 flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-full border font-mono text-[9px] ${
-                  off ? "border-line text-ink/30" : "border-signal text-signal"
+                  off ? "border-line text-ink/30" : "border-signal bg-signal text-white"
                 }`}
               >
                 {i + 1}
               </span>
-              <div className="min-w-0 flex-1 rounded-md border border-line px-3 py-2">
-                <div className="label text-[9px] text-ink/40">{stage}</div>
+              <div className={`min-w-0 flex-1 rounded-xl border border-line px-3 py-2 ${off ? "" : "bg-card"}`}>
+                <div className="label text-[9px] text-mute">{stage}</div>
                 <motion.div
                   key={role + i}
                   initial={{ opacity: 0, x: 8 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
-                  className={`text-[13px] ${off ? "text-ink/30" : "text-ink"}`}
+                  className={`text-[13px] ${off ? "text-ink/30" : "font-medium text-ink"}`}
                 >
                   {off ? "No access at this stage" : action}
                 </motion.div>
@@ -118,7 +187,7 @@ export function CaseMock() {
           );
         })}
       </ol>
-      <div className="label mt-3 flex items-center gap-2 text-[9px] text-ink/40">
+      <div className="label mt-3 flex items-center gap-2 text-[9px] text-mute">
         <span className="h-1.5 w-1.5 rounded-full bg-ok" /> every step written to an audit log that can&apos;t be edited
       </div>
     </div>

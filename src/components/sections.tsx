@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useRef, useState } from "react";
-import { AUTOMATIONS, CAPABILITIES, CAPABILITY_GROUPS, FAQS, PROCESS, SERVICES, SITE, SOLUTIONS } from "@/lib/site";
+import { AUTOMATIONS, FAQS, PROCESS, SERVICES, SITE, SOLUTIONS } from "@/lib/site";
 import { MagneticLink, Reveal } from "./ui";
 
 /** Heading in the form "Lead word. The rest of the sentence in grey." */
@@ -44,63 +44,6 @@ export function Solutions() {
           ))}
         </div>
       </div>
-    </section>
-  );
-}
-
-export function Capabilities() {
-  const [group, setGroup] = useState<(typeof CAPABILITY_GROUPS)[number]>("All");
-  const shown = CAPABILITIES.filter((c) => group === "All" || c.group === group);
-
-  return (
-    <section className="mx-auto max-w-6xl px-5 py-24 sm:py-32">
-      <Reveal>
-        <Statement lead="Capabilities.">
-          Everything from the interface your users see to the workflows nobody sees, built by one team so it all
-          arrives connected.
-        </Statement>
-      </Reveal>
-
-      <Reveal className="mt-12">
-        <div role="tablist" aria-label="Capability groups" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-line pb-4">
-          {CAPABILITY_GROUPS.map((g) => (
-            <button
-              key={g}
-              role="tab"
-              type="button"
-              aria-selected={group === g}
-              onClick={() => setGroup(g)}
-              className={`relative text-[15px] transition-colors ${group === g ? "text-signal-ink" : "text-mute hover:text-ink"}`}
-            >
-              {g}
-              {group === g && <motion.span layoutId="cap-underline" className="absolute -bottom-[17px] left-0 right-0 h-px bg-signal-ink" />}
-            </button>
-          ))}
-        </div>
-
-        <motion.ul layout className="mt-8 grid min-h-[230px] grid-cols-1 content-start gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-          <AnimatePresence mode="popLayout">
-            {shown.map((c) => (
-              <motion.li
-                key={c.name}
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.25 }}
-                className="flex items-center gap-3"
-              >
-                <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-card">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-signal-ink)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12.5 10 17l9-10" />
-                  </svg>
-                </span>
-                <span className="text-[15px] leading-snug">{c.name}</span>
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
-      </Reveal>
     </section>
   );
 }

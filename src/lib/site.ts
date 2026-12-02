@@ -86,27 +86,6 @@ export const SOLUTIONS = [
   },
 ];
 
-export const CAPABILITY_GROUPS = ["All", "Product", "Automation", "Data & access", "Quality"] as const;
-
-export const CAPABILITIES: { name: string; group: (typeof CAPABILITY_GROUPS)[number] }[] = [
-  { name: "Web apps and portals", group: "Product" },
-  { name: "Admin and operations panels", group: "Product" },
-  { name: "Dashboards and reporting", group: "Product" },
-  { name: "Marketing sites with motion", group: "Product" },
-  { name: "Workflow automation", group: "Automation" },
-  { name: "AI agents with human approval", group: "Automation" },
-  { name: "Scheduled jobs and syncs", group: "Automation" },
-  { name: "Email and notifications", group: "Automation" },
-  { name: "Builds on your existing data", group: "Data & access" },
-  { name: "Role-based access", group: "Data & access" },
-  { name: "Audit trails", group: "Data & access" },
-  { name: "Spreadsheet and app integrations", group: "Data & access" },
-  { name: "Automated testing", group: "Quality" },
-  { name: "Staging environments", group: "Quality" },
-  { name: "Cloud deployment", group: "Quality" },
-  { name: "Monitoring and safe retries", group: "Quality" },
-];
-
 export const FAQS = [
   {
     q: "What kind of work can you automate?",

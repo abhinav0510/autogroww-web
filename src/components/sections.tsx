@@ -1,7 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { FAQS, PROCESS, SERVICES, SITE, SOLUTIONS } from "@/lib/site";
 import { MagneticLink, Reveal } from "./ui";
 
@@ -88,39 +88,60 @@ export function Services() {
   );
 }
 
+/**
+ * Process, shown as a hand of four cards.
+ * On wide screens the cards fan out and overlap; the active one lifts, straightens and comes
+ * into colour, and the cards after it slide aside so the next one is never buried.
+ * On phones the same cards become a row you swipe through.
+ */
 export function Process() {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 70%", "end 60%"] });
-  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 22 });
+  const inView = useInView(ref, { margin: "-25% 0px" });
+  const still = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [touched, setTouched] = useState(false);
+
+  // Step through on its own while on screen, until the visitor picks a card themselves.
+  useEffect(() => {
+    if (!inView || touched || still) return;
+    const id = setInterval(() => setActive((a) => (a + 1) % PROCESS.length), 3500);
+    return () => clearInterval(id);
+  }, [inView, touched, still]);
+
+  const choose = (i: number) => {
+    setTouched(true);
+    setActive(i);
+  };
 
   return (
-    <section id="process" className="border-t border-line bg-paper-2 py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1.4fr]">
-        <Reveal className="lg:sticky lg:top-28 lg:self-start">
+    <section id="process" className="overflow-hidden border-t border-line bg-paper-2 py-24 sm:py-32">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-[0.75fr_1.6fr] lg:items-center lg:gap-8">
+        <Reveal>
           <h2 className="display text-5xl sm:text-6xl">Process</h2>
           <p className="mt-6 max-w-sm text-lg leading-relaxed text-mute">
             Four steps, no mystery. You see working software early and often, on a staging link you can open whenever
             you like.
           </p>
         </Reveal>
-        <div ref={ref} className="relative pl-10">
-          <span className="absolute left-[7px] top-2 bottom-2 w-px bg-line" />
-          <motion.span className="absolute left-[7px] top-2 bottom-2 w-px origin-top bg-signal-ink" style={{ scaleY }} />
-          <ol className="space-y-12">
-            {PROCESS.map((p, i) => (
-              <Reveal key={p.step}>
-                <li className="relative">
-                  <span className="absolute -left-10 top-2 h-[15px] w-[15px] rounded-full border-2 border-signal-ink bg-paper" />
-                  <div className="label flex gap-3 text-mute">
-                    <span className="text-signal-ink">0{i + 1}</span>
-                    {p.time}
-                  </div>
-                  <h3 className="display mt-2 text-4xl">{p.step}</h3>
-                  <p className="mt-3 max-w-lg leading-relaxed text-mute">{p.body}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
+
+        <div ref={ref} className="deck" style={{ "--i": active } as React.CSSProperties}>
+          {PROCESS.map((p, i) => (
+            <button
+              key={p.step}
+              type="button"
+              aria-pressed={active === i}
+              onClick={() => choose(i)}
+              onMouseEnter={() => choose(i)}
+              onFocus={() => choose(i)}
+              className={`deck-card ${active === i ? "is-active" : ""}`}
+              style={{ "--k": i } as React.CSSProperties}
+            >
+              <span className="deck-num">0{i + 1}</span>
+              <span className="label text-mute">{p.time}</span>
+              <h3 className="deck-name">{p.step}</h3>
+              <p className="deck-body">{p.body}</p>
+            </button>
+          ))}
         </div>
       </div>
     </section>

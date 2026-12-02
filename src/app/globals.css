@@ -250,3 +250,107 @@ html[data-entry="done"] .entry {
     visibility: hidden;
   }
 }
+
+/* Process section: a hand of four cards (see the Process component in sections.tsx).
+   Phones: a row you swipe through. Wide screens: a fanned, overlapping deck. */
+.deck {
+  display: flex;
+  gap: 14px;
+  margin: 0 -20px;
+  padding: 8px 20px 28px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.deck::-webkit-scrollbar {
+  display: none;
+}
+.deck-card {
+  flex: 0 0 80%;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 21rem;
+  padding: 24px;
+  text-align: left;
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  box-shadow: 0 14px 30px -22px rgb(11 11 16 / 0.45);
+}
+.deck-num {
+  font-size: 3.4rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-signal);
+}
+.deck-name {
+  margin-top: auto;
+  font-size: 1.9rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.deck-body {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-mute);
+}
+
+@media (min-width: 1024px) {
+  .deck {
+    display: block;
+    position: relative;
+    container-type: inline-size;
+    height: 30rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .deck-card {
+    position: absolute;
+    top: 3.5rem;
+    /* Cards after the active one slide right, so the next card is never buried under it. */
+    left: calc(var(--k) * 14.4cqw + clamp(0, var(--k) - var(--i), 1) * 20.4cqw);
+    width: 33.6cqw;
+    height: 24rem;
+    z-index: var(--k);
+    cursor: pointer;
+    transform: rotate(calc((var(--k) - 1.5) * 3.2deg));
+    transition:
+      transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      left 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.55s,
+      border-color 0.3s;
+  }
+  .deck-card .deck-num {
+    color: rgb(11 11 16 / 0.3);
+    transition: color 0.3s;
+  }
+  .deck-card .deck-body {
+    opacity: 0.3;
+    transition: opacity 0.3s;
+  }
+  .deck-card.is-active {
+    z-index: 9;
+    border-color: var(--color-signal);
+    transform: translateY(-1.5rem) rotate(0deg) scale(1.05);
+    box-shadow: 0 34px 50px -30px rgb(74 92 255 / 0.6);
+  }
+  .deck-card.is-active .deck-num {
+    color: var(--color-signal);
+  }
+  .deck-card.is-active .deck-body {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card,
+  .deck-card .deck-num,
+  .deck-card .deck-body {
+    transition: none;
+  }
+}

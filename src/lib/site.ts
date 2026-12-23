@@ -174,7 +174,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "calls",
-    status: "New",
+    status: "Live",
     sector: "Voice AI · any business",
     title: "AI phone agent that makes and takes calls",
     summary:

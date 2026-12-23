@@ -194,6 +194,102 @@ export function CaseMock() {
   );
 }
 
+// Invented sample conversations. The agent says it is an AI in its first line of each.
+const CALLS = {
+  Incoming: {
+    who: "New caller",
+    lines: [
+      ["agent", "Hello, you've reached the front desk. I'm the AI assistant. How can I help?"],
+      ["caller", "Hi, are you open this Saturday?"],
+      ["agent", "Yes, from ten until four. Shall I note down a time for you?"],
+      ["caller", "Eleven would be great."],
+    ],
+  },
+  Outgoing: {
+    who: "New enquiry",
+    lines: [
+      ["agent", "Hi, this is the AI assistant calling about the enquiry you sent us. Is now a good time?"],
+      ["caller", "Sure, go ahead."],
+      ["agent", "Would you like someone from the team to walk you through the options?"],
+      ["caller", "Yes, tomorrow morning works."],
+    ],
+  },
+} as const;
+const WAVE = [30, 55, 80, 45, 95, 60, 35, 75, 100, 65, 40, 85, 55, 90, 45, 70, 35, 60, 80, 40, 55, 30];
+
+/** A phone call in progress: switch between an incoming and an outgoing one. */
+export function CallMock() {
+  const [mode, setMode] = useState<keyof typeof CALLS>("Incoming");
+  const call = CALLS[mode];
+  return (
+    <div className="rounded-2xl border border-line bg-ink-2 p-3 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="label text-mute">sample call</span>
+        <div className="flex rounded-full border border-line bg-card p-0.5">
+          {(Object.keys(CALLS) as (keyof typeof CALLS)[]).map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => setMode(m)}
+              className="relative rounded-full px-3 py-1 text-[11px] font-medium text-ink/70 sm:text-xs"
+            >
+              {mode === m && (
+                <motion.span layoutId="call-pill" className="absolute inset-0 rounded-full bg-signal" transition={{ type: "spring", stiffness: 380, damping: 30 }} />
+              )}
+              <span className={`relative ${mode === m ? "text-white" : ""}`}>{m}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3 rounded-xl bg-ink p-4 text-white">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-signal to-[#7b4dff]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z" />
+            </svg>
+          </span>
+          <div className="min-w-0 leading-tight">
+            <p className="text-[14px] font-semibold">{call.who}</p>
+            <p className="mt-0.5 text-[11px] text-white/60">{mode} call · AI agent speaking</p>
+          </div>
+          <span className="ml-auto h-2 w-2 rounded-full bg-[#5fe0b0]" aria-hidden />
+        </div>
+        <div className="call-wave mt-4" aria-hidden>
+          {WAVE.map((h, i) => (
+            <i key={i} style={{ height: `${h}%`, animationDelay: `${(i % 7) * -0.17}s` }} />
+          ))}
+        </div>
+      </div>
+
+      <ol className="mt-2 space-y-2">
+        {call.lines.map(([from, text], i) => (
+          <motion.li
+            key={mode + i}
+            className={`flex ${from === "caller" ? "justify-end" : ""}`}
+            initial={{ opacity: 0, y: 8 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 + i * 0.55, duration: 0.45, ease: EASE }}
+          >
+            <span
+              className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-[13px] leading-snug ${
+                from === "agent" ? "rounded-bl-md border border-line bg-card" : "rounded-br-md bg-signal text-white"
+              }`}
+            >
+              <span className="sr-only">{from === "agent" ? "AI agent: " : "Person: "}</span>
+              {text}
+            </span>
+          </motion.li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+const PICTURES = { portal: PortalMock, cases: CaseMock, calls: CallMock };
+
 function List({ title, items }: { title: string; items: string[] }) {
   return (
     <div>
@@ -221,13 +317,15 @@ export function Work() {
         </Reveal>
 
         <div className="mt-16 space-y-8">
-          {PROJECTS.map((p, i) => (
+          {PROJECTS.map((p, i) => {
+            const Picture = PICTURES[p.id];
+            return (
             <Reveal key={p.id}>
               <article className="grid gap-8 rounded-xl border border-line bg-card p-5 transition-colors duration-500 hover:border-ink/40 sm:p-8 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
                 <div className={i % 2 ? "lg:order-2" : ""}>
                   <div className="label flex flex-wrap items-center gap-x-3 gap-y-1 text-ink/50">
-                    <span className="flex items-center gap-1.5 text-ok">
-                      <span className="h-1.5 w-1.5 rounded-full bg-ok" /> Live
+                    <span className={`flex items-center gap-1.5 ${p.status === "Live" ? "text-ok" : "text-signal-ink"}`}>
+                      <span className="h-1.5 w-1.5 rounded-full bg-current" /> {p.status}
                     </span>
                     <span>{p.sector}</span>
                   </div>
@@ -235,15 +333,16 @@ export function Work() {
                   <p className="mt-4 text-[16px] leading-relaxed text-ink/65">{p.summary}</p>
 
                   <div className="mt-8 grid gap-8 border-t border-line pt-7 sm:grid-cols-2">
-                    <List title="Software built" items={p.software} />
-                    <List title="Automations delivered" items={p.automations} />
+                    <List title={p.listTitles?.[0] ?? "Software built"} items={p.software} />
+                    <List title={p.listTitles?.[1] ?? "Automations delivered"} items={p.automations} />
                   </div>
 
                 </div>
-                <div className={`self-center ${i % 2 ? "lg:order-1" : ""}`}>{p.id === "cases" ? <CaseMock /> : <PortalMock />}</div>
+                <div className={`self-center ${i % 2 ? "lg:order-1" : ""}`}><Picture /></div>
               </article>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

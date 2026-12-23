@@ -26,8 +26,8 @@ export function GET() {
     ...PROJECTS.flatMap((p) => [
       `### ${p.title} (${p.sector})`,
       p.summary,
-      `Software built: ${p.software.join("; ")}.`,
-      `Automations delivered: ${p.automations.join("; ")}.`,
+      `${p.listTitles?.[0] ?? "Software built"}: ${p.software.join("; ")}.`,
+      `${p.listTitles?.[1] ?? "Automations delivered"}: ${p.automations.join("; ")}.`,
       "",
     ]),
     "## How we work",

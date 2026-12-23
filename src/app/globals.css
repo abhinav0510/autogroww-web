@@ -804,3 +804,24 @@ html[data-entry="done"] .entry {
   .spot-row, .spot-row::before { transition: none; }
   .flow span, .flow i::after { animation: none; }
 }
+
+/* Voice waveform in the AI phone agent picture (see CallMock in work.tsx) */
+.call-wave {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+}
+.call-wave i {
+  flex: 1;
+  border-radius: 99px;
+  background: linear-gradient(#98a2ff, #7b4dff);
+  animation: call-wave 1.2s ease-in-out infinite alternate;
+}
+@keyframes call-wave {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-wave i { animation: none; }
+}

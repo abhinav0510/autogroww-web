@@ -119,17 +119,22 @@ export const FAQS = [
  * Client names and links are deliberately left out.
  */
 export type Project = {
-  id: "portal" | "cases";
+  id: "portal" | "cases" | "calls";
+  /** The badge on the card. */
+  status: "Live" | "New";
   sector: string;
   title: string;
   summary: string;
   software: string[];
   automations: string[];
+  /** Headings for the two lists, when "Software built" and "Automations delivered" do not fit. */
+  listTitles?: [string, string];
 };
 
 export const PROJECTS: Project[] = [
   {
     id: "portal",
+    status: "Live",
     sector: "Venture capital",
     title: "Deal-flow platform with a founder portal",
     summary:
@@ -149,6 +154,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "cases",
+    status: "Live",
     sector: "Legal · dispute resolution",
     title: "Online arbitration platform",
     summary:
@@ -164,6 +170,27 @@ export const PROJECTS: Project[] = [
       "An audit trail written automatically for every action",
       "Permissions enforced on the server for every request",
       "Database changes applied automatically on each release",
+    ],
+  },
+  {
+    id: "calls",
+    status: "New",
+    sector: "Voice AI · any business",
+    title: "AI phone agent that makes and takes calls",
+    summary:
+      "A voice agent that answers a business's incoming calls and makes its outgoing ones, holding a natural, spoken conversation instead of reading out a menu.",
+    listTitles: ["What it does", "Where it helps"],
+    software: [
+      "Answers incoming calls",
+      "Makes outgoing calls",
+      "Speaks and listens in natural conversation",
+      "Adapts to the business it is calling for",
+    ],
+    automations: [
+      "Picking up when the team is busy",
+      "Following up on new enquiries",
+      "Reminders and confirmations",
+      "Answering common questions",
     ],
   },
 ];

@@ -1,5 +1,5 @@
 /**
- * Receives the contact form and emails it to CONTACT_TO, sending through the
+ * Receives the contact form and emails it to SITE.contactEmail, sending through the
  * mailbox configured in SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS.
  *
  * Without those settings, development logs the enquiry to the terminal so the
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
   }
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS } = process.env;
-  const to = process.env.CONTACT_TO || SITE.contactEmail;
+  const to = SITE.contactEmail;
 
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
     if (process.env.NODE_ENV === "production") {

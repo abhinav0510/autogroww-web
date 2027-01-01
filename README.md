@@ -16,7 +16,7 @@ Then open http://localhost:3000.
 
 ## Contact form
 
-The form emails each enquiry to `CONTACT_TO`, sending through the mailbox set in the `SMTP_*` variables.
+The form emails each enquiry to `contactEmail` in `src/lib/site.ts`, sending through the mailbox set in the `SMTP_*` variables.
 Copy `.env.example` to `.env.local`, fill in the values, and set the same variables on your host.
 `.env.local` is ignored by git; never commit real credentials.
 

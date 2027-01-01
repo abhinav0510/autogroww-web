@@ -26,7 +26,7 @@ export const SITE = {
     "client portal development",
     "automation consulting",
   ],
-  contactEmail: "abhinav@autogroww.in",
+  contactEmail: "abhinavsrivas05@gmail.com",
   location: "Remote · working with teams worldwide",
   replyTime: "one business day",
 };

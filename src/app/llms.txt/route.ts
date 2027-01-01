@@ -2,7 +2,7 @@
  * /llms.txt: a plain-text summary of the business for AI assistants,
  * generated from the same content the site shows so the two never drift apart.
  */
-import { FAQS, PROCESS, PROJECTS, SERVICES, SITE, SOLUTIONS } from "@/lib/site";
+import { CALLING, FAQS, PROCESS, PROJECTS, SERVICES, SITE, SOLUTIONS } from "@/lib/site";
 
 export function GET() {
   const lines = [
@@ -21,6 +21,10 @@ export function GET() {
     "",
     "## Automations we build",
     ...SOLUTIONS.map((s) => `- ${s.title} (${s.tag}): ${s.body}`),
+    "",
+    "## AI calling",
+    ...CALLING.products.map((p) => `- ${p.title}: ${p.body} ${p.points.join("; ")}.`),
+    `- Proposals shaped to a budget, or a call with the team: ${SITE.url}/#calling`,
     "",
     "## Delivered work",
     ...PROJECTS.flatMap((p) => [

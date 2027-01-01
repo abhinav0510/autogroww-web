@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site";
 
 const LINKS = [
   { href: "/#work", label: "Work" },
+  { href: "/#calling", label: "AI calling" },
   { href: "/#services", label: "Services" },
   { href: "/#automations", label: "Automations" },
   { href: "/#process", label: "Process" },
@@ -67,7 +68,7 @@ export function Nav() {
         <Link href="/" aria-label={`${SITE.name} home`}>
           <Logo landing />
         </Link>
-        <ul data-entry-part="links" className="hidden items-center gap-8 text-sm md:flex">
+        <ul data-entry-part="links" className="hidden items-center gap-8 whitespace-nowrap text-sm lg:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
               <Link href={l.href} className="group relative py-1 text-ink/75 transition-colors hover:text-ink">

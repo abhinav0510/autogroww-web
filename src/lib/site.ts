@@ -195,6 +195,35 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** The AI calling section: two products, and the choices in its proposal form. */
+export const CALLING = {
+  intro:
+    "An agent that handles the conversations, and a manager that keeps track of them. Take either one, or both together.",
+  products: [
+    {
+      title: "AI Calling Agent",
+      body: "Answers and makes phone calls for your business, in natural spoken conversation.",
+      points: [
+        "Answers incoming calls, day or night",
+        "Makes outgoing calls for reminders and follow-ups",
+        "Passes the call to a person when needed",
+        "Can speak more than one language",
+      ],
+    },
+    {
+      title: "AI Call Manager",
+      body: "Keeps your calls organised, so your team knows what happened and what to do next.",
+      points: [
+        "Every call listed in one place",
+        "A recording and written transcript of each call",
+        "A short summary, so nobody has to listen back",
+        "Key details picked out, such as a callback time",
+      ],
+    },
+  ],
+  choices: ["Calling agent", "Call manager", "Both"],
+} as const;
+
 export const SERVICES = [
   {
     id: "01",

@@ -222,6 +222,7 @@ export const CALLING = {
     },
   ],
   choices: ["Calling agent", "Call manager", "Both"],
+  budgets: ["$200–500", "$500–1k", "$1k–5k", "$5k+", "not sure yet"],
 } as const;
 
 export const SERVICES = [

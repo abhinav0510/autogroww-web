@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BUDGETS, CALLING, SITE } from "@/lib/site";
+import { CALLING, SITE } from "@/lib/site";
 import { Reveal } from "./ui";
 
 type Mode = "proposal" | "team";
@@ -38,7 +38,7 @@ const FIELD =
 function ProposalForm() {
   const [mode, setMode] = useState<Mode>("proposal");
   const [product, setProduct] = useState<string>(CALLING.choices[2]);
-  const [budget, setBudget] = useState(BUDGETS[BUDGETS.length - 1]);
+  const [budget, setBudget] = useState<string>(CALLING.budgets[CALLING.budgets.length - 1]);
   const [form, setForm] = useState({ name: "", company: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -92,7 +92,7 @@ function ProposalForm() {
         </div>
 
         <Pills legend="What do you need?" name="calling-product" options={CALLING.choices} value={product} onChange={setProduct} />
-        {proposal && <Pills legend="What is your budget?" name="calling-budget" options={BUDGETS} value={budget} onChange={setBudget} />}
+        {proposal && <Pills legend="What is your budget?" name="calling-budget" options={CALLING.budgets} value={budget} onChange={setBudget} />}
 
         <label className="block">
           <span className="text-[15px] font-semibold">Tell us about your calls (optional)</span>
